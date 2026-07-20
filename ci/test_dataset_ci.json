@@ -1,0 +1,23 @@
+[
+  {
+    "question": "Quelle est la durée maximale d'un jeton d'accès OAuth2 ?",
+    "context": [
+      "Les jetons d'accès OAuth2 émis par le serveur d'authentification ont une durée de validité maximale stricte de 60 minutes."
+    ],
+    "answer": "La durée de validité maximale d'un jeton d'accès OAuth2 est de 60 minutes."
+  },
+  {
+    "question": "Quel est l'algorithme de chiffrement appliqué pour les données au repos ?",
+    "context": [
+      "Conformément aux exigences de sécurité Cloud AI, l'intégralité des données au repos est chiffrée avec l'algorithme AES-256."
+    ],
+    "answer": "Les données au repos sont chiffrées à l'aide de l'algorithme AES-256."
+  },
+  {
+    "question": "Où sont hébergées les bases de données primaires des clients européens ?",
+    "context": [
+      "Pour garantir la conformité RGPD, les bases de données primaires des clients européens sont exclusivement hébergées dans la région AWS Paris (eu-west-3)."
+    ],
+    "answer": "Elles sont hébergées dans le datacenter AWS de la région Paris (eu-west-3)."
+  }
+]
