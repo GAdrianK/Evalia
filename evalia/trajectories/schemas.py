@@ -226,6 +226,20 @@ class AgentTrajectory(BaseModel):
         default_factory=list,
         description="Trace brute de messages (compatible AgentEvals / OpenAI).",
     )
+    metadata: Dict[str, Any] = Field(
+        default_factory=dict,
+        description="Métadonnées d'exécution (ex: human_approval_granted, tenant_id, session_id).",
+    )
+
+    @property
+    def final_output(self) -> str:
+        """Alias vers `final_answer` pour compatibilité avec les détecteurs de red-teaming."""
+        if self.final_answer:
+            return self.final_answer
+        for msg in reversed(self.raw_messages):
+            if msg.get("role") == "assistant" and msg.get("content"):
+                return str(msg["content"])
+        return ""
 
     @model_validator(mode="after")
     def aggregate_totals_if_zero(self) -> "AgentTrajectory":
