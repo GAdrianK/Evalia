@@ -1,0 +1,15 @@
+services:
+  default:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    network_mode: none
+    init: true
+    mem_limit: 512m
+    cpus: 1.0
+    working_dir: /workspace
+    user: "10001:10001"
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
