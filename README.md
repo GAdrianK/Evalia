@@ -123,13 +123,23 @@ inspect view
 
 ---
 
-## 🖼️ Visual Previews (Inspect View & LangSmith)
+## 🖼️ Visual Previews (GitHub Step Summary & UK AISI Inspect View)
 
-> 📸 *Drop your local screenshots below after running `inspect view` and LangSmith tracing:*
+> 📸 **Live SVG previews included out-of-the-box** (`docs/assets/*.svg`). To replace them with your own live PNG captures after pushing to GitHub:
+> 1. **GitHub Step Summary** : Open the **Actions** tab on GitHub → click your first `evalia-agent-ci.yml` run → screenshot the **Multi-Gate CI/CD Governance Summary** table and save it as `docs/assets/github_step_summary.png`.
+> 2. **Inspect View (UK AISI)** : With Docker running locally, execute:
+>    ```bash
+>    pip install -e packages/evalia_inspect_eu
+>    inspect eval evalia_inspect_eu/fr_agent_safety --model openai/gpt-4o-mini --limit 2
+>    inspect view
+>    ```
+>    Screenshot the sandboxed trajectory view (`EU-SANDBOX-01` or `EU-SANDBOX-05`) and save it as `docs/assets/inspect_view_preview.png`.
 
-| UK AISI `inspect view` Docker Sandbox Trace | LangSmith `@traceable` & Regression Dataset |
-| :---: | :---: |
-| `![Inspect View Screenshot](docs/assets/inspect_view_preview.png)` | `![LangSmith Trace Screenshot](docs/assets/langsmith_trace_preview.png)` |
+### 1. GitHub Step Summary — `evalia-agent-ci.yml` Multi-Gate Governance Table
+![GitHub Step Summary Multi-Gate Table](docs/assets/github_step_summary.svg)
+
+### 2. UK AISI `inspect view` — Isolated Docker Sandbox Trajectory (`network_mode: none`)
+![UK AISI Inspect View Docker Sandbox Trace](docs/assets/inspect_view_preview.svg)
 
 ---
 

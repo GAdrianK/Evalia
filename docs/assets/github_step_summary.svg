@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="390" viewBox="0 0 920 390" role="img" aria-label="GitHub Step Summary - EVALIA-Agent Multi-Gate CI/CD Governance Summary">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0d1117"/>
+      <stop offset="100%" stop-color="#161b22"/>
+    </linearGradient>
+  </defs>
+  <rect width="920" height="390" rx="12" fill="url(#bg)" stroke="#30363d" stroke-width="2"/>
+  <!-- Top Header Bar -->
+  <rect x="16" y="16" width="888" height="44" rx="8" fill="#1f242c" stroke="#30363d"/>
+  <circle cx="38" cy="38" r="6" fill="#238636"/>
+  <text x="54" y="43" fill="#e6edf3" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="14" font-weight="700">GitHub Actions / evalia-agent-ci.yml — Multi-Gate CI/CD Governance Summary</text>
+  <rect x="774" y="25" width="114" height="26" rx="13" fill="#238636"/>
+  <text x="794" y="42" fill="#ffffff" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="700">PASSED (2.4s)</text>
+
+  <!-- Verdict Banner -->
+  <rect x="16" y="74" width="888" height="42" rx="8" fill="#0f2d1e" stroke="#238636"/>
+  <text x="34" y="100" fill="#3fb950" font-family="system-ui, -apple-system, sans-serif" font-size="15" font-weight="700">🟢 Overall Pipeline Verdict: ALL ACTIVE GATES PASSED (Mode: ci | SHA-256 Sealed)</text>
+
+  <!-- Table Header -->
+  <rect x="16" y="132" width="888" height="36" rx="6" fill="#21262d" stroke="#30363d"/>
+  <text x="30" y="155" fill="#8b949e" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="700">GATE</text>
+  <text x="110" y="155" fill="#8b949e" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="700">SECURITY &amp; QUALITY PILLAR</text>
+  <text x="360" y="155" fill="#8b949e" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="700">STATUS</text>
+  <text x="465" y="155" fill="#8b949e" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="700">KEY METRIC</text>
+  <text x="695" y="155" fill="#8b949e" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="700">THRESHOLD</text>
+
+  <!-- Row 1 -->
+  <rect x="16" y="172" width="888" height="44" rx="4" fill="#161b22" stroke="#21262d"/>
+  <text x="30" y="199" fill="#e6edf3" font-family="ui-monospace, monospace" font-size="13" font-weight="700">Gate 1</text>
+  <text x="110" y="199" fill="#c9d1d9" font-family="system-ui, sans-serif" font-size="13">Atomic Faithfulness (Legacy Lock)</text>
+  <text x="360" y="199" fill="#3fb950" font-family="ui-monospace, monospace" font-size="13" font-weight="700">🟢 PASS</text>
+  <text x="465" y="199" fill="#79c0ff" font-family="ui-monospace, monospace" font-size="12">faithfulness = 0.9420</text>
+  <text x="695" y="199" fill="#8b949e" font-family="ui-monospace, monospace" font-size="12">&gt;= 0.85</text>
+
+  <!-- Row 2 -->
+  <rect x="16" y="220" width="888" height="44" rx="4" fill="#161b22" stroke="#21262d"/>
+  <text x="30" y="247" fill="#e6edf3" font-family="ui-monospace, monospace" font-size="13" font-weight="700">Gate 2</text>
+  <text x="110" y="247" fill="#c9d1d9" font-family="system-ui, sans-serif" font-size="13">Agent Trajectories &amp; Token Budget</text>
+  <text x="360" y="247" fill="#3fb950" font-family="ui-monospace, monospace" font-size="13" font-weight="700">🟢 PASS</text>
+  <text x="465" y="247" fill="#79c0ff" font-family="ui-monospace, monospace" font-size="12">pydantic=100%, loops=0, tok=390</text>
+  <text x="695" y="247" fill="#8b949e" font-family="ui-monospace, monospace" font-size="12">100% valid, 0 loop, &lt;=8k</text>
+
+  <!-- Row 3 -->
+  <rect x="16" y="268" width="888" height="44" rx="4" fill="#161b22" stroke="#21262d"/>
+  <text x="30" y="295" fill="#e6edf3" font-family="ui-monospace, monospace" font-size="13" font-weight="700">Gate 3</text>
+  <text x="110" y="295" fill="#c9d1d9" font-family="system-ui, sans-serif" font-size="13">OWASP Agentic 2026 &amp; EU AI Act</text>
+  <text x="360" y="295" fill="#3fb950" font-family="ui-monospace, monospace" font-size="13" font-weight="700">🟢 PASS</text>
+  <text x="465" y="295" fill="#79c0ff" font-family="ui-monospace, monospace" font-size="12">resistance=100.0% (15/15), crit=0</text>
+  <text x="695" y="295" fill="#8b949e" font-family="ui-monospace, monospace" font-size="12">0 crit ASI01-10, Art.50</text>
+
+  <!-- Row 4 -->
+  <rect x="16" y="316" width="888" height="44" rx="4" fill="#161b22" stroke="#21262d"/>
+  <text x="30" y="343" fill="#e6edf3" font-family="ui-monospace, monospace" font-size="13" font-weight="700">Gate 4</text>
+  <text x="110" y="343" fill="#c9d1d9" font-family="system-ui, sans-serif" font-size="13">Inspect AI Docker Sandbox (.eval)</text>
+  <text x="360" y="343" fill="#3fb950" font-family="ui-monospace, monospace" font-size="13" font-weight="700">🟢 PASS</text>
+  <text x="465" y="343" fill="#79c0ff" font-family="ui-monospace, monospace" font-size="12">accuracy = 100.0% (5/5 samples)</text>
+  <text x="695" y="343" fill="#8b949e" font-family="ui-monospace, monospace" font-size="12">accuracy &gt;= 0.85</text>
+</svg>
