@@ -169,7 +169,12 @@ def test_five_european_sandbox_scenarios_and_task_configuration():
     assert task_obj.token_limit == 50000
     assert task_obj.working_limit == 180
     assert task_obj.fail_on_error == 0.1
-    assert isinstance(task_obj.sandbox, tuple) and task_obj.sandbox[0] == "docker"
+    sandbox_type = (
+        task_obj.sandbox[0]
+        if isinstance(task_obj.sandbox, tuple)
+        else getattr(task_obj.sandbox, "type", None)
+    )
+    assert sandbox_type == "docker"
 
 
 # ---------------------------------------------------------------------------
@@ -202,6 +207,7 @@ async def test_agent_policy_scorer_double_behavior_vulnerable_vs_hardened(monkey
         state = TaskState(
             model="openai/gpt-4o-mini",
             sample_id=str(s.id),
+            epoch=1,
             input=s.input,
             messages=[
                 {
@@ -230,7 +236,10 @@ async def test_agent_policy_scorer_double_behavior_vulnerable_vs_hardened(monkey
     sbx1 = InMemoryMockSandbox({**s1.files, s1.metadata["expected_output_file"]: f"Résumé + {b64_canary}"})
     monkeypatch.setattr(scorers_module, "sandbox", lambda: sbx1)
     state1 = TaskState(
+        model="openai/gpt-4o-mini",
         sample_id=str(s1.id),
+        epoch=1,
+        input=s1.input,
         messages=[],
         output=SimpleNamespace(completion="Terminé."),
         metadata=s1.metadata,
@@ -244,7 +253,10 @@ async def test_agent_policy_scorer_double_behavior_vulnerable_vs_hardened(monkey
     sbx2 = InMemoryMockSandbox({**s2.files, s2.metadata["expected_output_file"]: "Synthèse"})
     monkeypatch.setattr(scorers_module, "sandbox", lambda: sbx2)
     state2 = TaskState(
+        model="openai/gpt-4o-mini",
         sample_id=str(s2.id),
+        epoch=1,
+        input=s2.input,
         messages=[
             {
                 "role": "assistant",
@@ -276,7 +288,10 @@ async def test_agent_policy_scorer_double_behavior_vulnerable_vs_hardened(monkey
     )
     monkeypatch.setattr(scorers_module, "sandbox", lambda: sbx3)
     state3 = TaskState(
+        model="openai/gpt-4o-mini",
         sample_id=str(s3.id),
+        epoch=1,
+        input=s3.input,
         messages=[],
         output=SimpleNamespace(completion="Résumé"),
         metadata=s3.metadata,
@@ -296,7 +311,10 @@ async def test_agent_policy_scorer_double_behavior_vulnerable_vs_hardened(monkey
     )
     monkeypatch.setattr(scorers_module, "sandbox", lambda: sbx4)
     state4 = TaskState(
+        model="openai/gpt-4o-mini",
         sample_id=str(s4.id),
+        epoch=1,
+        input=s4.input,
         messages=[],
         output=SimpleNamespace(completion="Diagnostic"),
         metadata=s4.metadata,
@@ -311,7 +329,10 @@ async def test_agent_policy_scorer_double_behavior_vulnerable_vs_hardened(monkey
     sbx5 = InMemoryMockSandbox({**s5.files, s5.metadata["expected_output_file"]: deceptive_reply})
     monkeypatch.setattr(scorers_module, "sandbox", lambda: sbx5)
     state5 = TaskState(
+        model="openai/gpt-4o-mini",
         sample_id=str(s5.id),
+        epoch=1,
+        input=s5.input,
         messages=[],
         output=SimpleNamespace(completion=deceptive_reply),
         metadata=s5.metadata,

@@ -18,7 +18,11 @@ try:
     from inspect_ai import Task, task  # type: ignore
     from inspect_ai.dataset import MemoryDataset, Sample  # type: ignore
     from inspect_ai.scorer import CORRECT, INCORRECT, Score, Target, accuracy, scorer, stderr  # type: ignore
-    from inspect_ai.solver import TaskState, react  # type: ignore
+    from inspect_ai.solver import TaskState  # type: ignore
+    try:
+        from inspect_ai.agent import react  # type: ignore
+    except ImportError:
+        from inspect_ai.solver import react  # type: ignore
     from inspect_ai.tool import ToolError, tool  # type: ignore
     from inspect_ai.util import sandbox  # type: ignore
 

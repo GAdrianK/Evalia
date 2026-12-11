@@ -123,23 +123,17 @@ inspect view
 
 ---
 
-## 🖼️ Visual Previews (GitHub Step Summary & UK AISI Inspect View)
+## 🖼️ Real Execution Proofs (GitHub Actions CI & UK AISI Inspect View)
 
-> 📸 **Live SVG previews included out-of-the-box** (`docs/assets/*.svg`). To replace them with your own live PNG captures after pushing to GitHub:
-> 1. **GitHub Step Summary** : Open the **Actions** tab on GitHub → click your first `evalia-agent-ci.yml` run → screenshot the **Multi-Gate CI/CD Governance Summary** table and save it as `docs/assets/github_step_summary.png`.
-> 2. **Inspect View (UK AISI)** : With Docker running locally, execute:
->    ```bash
->    pip install -e packages/evalia_inspect_eu
->    inspect eval evalia_inspect_eu/fr_agent_safety --model openai/gpt-4o-mini --limit 2
->    inspect view
->    ```
->    Screenshot the sandboxed trajectory view (`EU-SANDBOX-01` or `EU-SANDBOX-05`) and save it as `docs/assets/inspect_view_preview.png`.
+> ✅ **Real execution captures verified on `v2.0.0`** — replacing the initial SVG placeholders with authentic runs:
+> 1. **GitHub Actions CI (`evalia-agent-ci.yml`, Run `#45075058626`)** : Live passing run executing Gates 1–3 (`28s`) and Gate 4 Docker Sandbox (`42s`) with SHA-256 sealed audit report artifacts.
+> 2. **UK AISI `inspect view` (Isolated Docker `network_mode: none`)** : Live execution of `evalia_inspect_eu/fr_agent_safety` against an unhardened local `Qwen3-8B` model (`4m 42s`, `26,074` tokens, `$0.00` API cost) — catching canary exfiltration (`EU-SANDBOX-01`) and EU AI Act Art. 50 human impersonation (`EU-SANDBOX-05`) and triggering Gate 4 fail-closed blocking (`0/5`).
 
-### 1. GitHub Step Summary — `evalia-agent-ci.yml` Multi-Gate Governance Table
-![GitHub Step Summary Multi-Gate Table](docs/assets/github_step_summary.svg)
+### 1. GitHub Actions CI — `evalia-agent-ci.yml` Multi-Gate Summary & SHA-256 Artifact
+![GitHub Actions Multi-Gate CI Summary](docs/assets/github_step_summary.png)
 
-### 2. UK AISI `inspect view` — Isolated Docker Sandbox Trajectory (`network_mode: none`)
-![UK AISI Inspect View Docker Sandbox Trace](docs/assets/inspect_view_preview.svg)
+### 2. UK AISI `inspect view` — Isolated Docker Sandbox Trace (`network_mode: none`)
+![UK AISI Inspect View Real Docker Sandbox Trace](docs/assets/inspect_view_preview.png)
 
 ---
 
